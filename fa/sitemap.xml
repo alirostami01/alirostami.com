@@ -55,6 +55,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.alirostami.com/posts/why-donate-to-open-source-projects/</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.alirostami.com/posts/fundamentals-of-software-architecture-persian/</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>

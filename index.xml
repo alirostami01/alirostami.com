@@ -3,9 +3,17 @@
         <title>علی رستمی (Ali Rostami) | توسعه‌دهنده نرم‌افزار، هوش مصنوعی و پروژه‌های متن‌باز</title>
         <link>https://www.alirostami.com/</link>
         <description>وبسایت شخصی و مستندات پروژه‌های متن‌باز علی رستمی؛ شامل افزونه‌های فارسی Stremio (پخش فیلم و زیرنویس)، ترجمه فارسی کتاب هوش مصنوعی AIMA و مقالات تخصصی لینوکس و برنامه‌نویسی.</description>
-        <generator>Hugo -- gohugo.io</generator><language>fa-IR</language><copyright>Everything is mine</copyright><lastBuildDate>Wed, 18 Nov 2026 12:00:00 &#43;0330</lastBuildDate>
+        <generator>Hugo -- gohugo.io</generator><language>fa-IR</language><copyright>Everything is mine</copyright><lastBuildDate>Wed, 09 Dec 2026 14:30:00 &#43;0330</lastBuildDate>
             <atom:link href="https://www.alirostami.com/index.xml" rel="self" type="application/rss+xml" />
         <item>
+    <title>چرا باید از نرم‌افزارهای رایگان و پروژه‌های متن‌باز حمایت مالی کنیم؟</title>
+    <link>https://www.alirostami.com/posts/why-donate-to-open-source-projects/</link>
+    <pubDate>Wed, 09 Dec 2026 14:30:00 &#43;0330</pubDate>
+    <author>Ali Rostami</author>
+    <guid>https://www.alirostami.com/posts/why-donate-to-open-source-projects/</guid>
+    <description><![CDATA[چرا دونیت به پروژه‌های متن‌باز اهمیت دارد؟ با هزینه‌های پنهان نرم‌افزارهای رایگان، نقش حمایت مالی کاربران و راه‌های کمک به توسعه‌دهندگان مستقل آشنا شوید.]]></description>
+</item>
+<item>
     <title>جنسن هوانگ و انویدیا؛ از انقلاب هوش مصنوعی تا بحران مدیریتی</title>
     <link>https://www.alirostami.com/posts/jensen-huang-nvidia/</link>
     <pubDate>Wed, 18 Nov 2026 12:00:00 &#43;0330</pubDate>

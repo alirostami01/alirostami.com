@@ -18,7 +18,7 @@ SEO_TITLE = "چرا باید از نرم‌افزارهای رایگان و پر
 H1_TITLE = "پشت پرده نرم‌افزارهای رایگانی که هر روز استفاده می‌کنیم؛ چرا باید از پروژه‌های متن‌باز حمایت مالی کنیم؟"
 META_DESC = "چرا دونیت به پروژه‌های متن‌باز اهمیت دارد؟ با هزینه‌های پنهان نرم‌افزارهای رایگان، نقش حمایت مالی کاربران و راه‌های کمک به توسعه‌دهندگان مستقل آشنا شوید."
 CANONICAL = "https://www.alirostami.com/posts/why-donate-to-open-source-projects/"
-COVER_IMAGE = "https://www.alirostami.com/images/posts/why-donate-to-open-source-projects.jpg"
+COVER_IMAGE = "https://www.alirostami.com/images/social/why-donate-to-open-source-projects.jpg"
 COVER_IMAGE_REL = "/images/posts/why-donate-to-open-source-projects.jpg"
 CATEGORY = "فناوری، نرم‌افزار و دنیای متن‌باز"
 DATE_ISO = "2026-12-09T14:30:00+03:30"
@@ -122,6 +122,7 @@ def main() -> None:
     full_html = f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
     <head>
+{theme.GOOGLE_TAG_HEAD}
         <meta name="generator" content="Hugo 0.92.2" />
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -138,6 +139,8 @@ def main() -> None:
         <meta property="article:modified_time" content="{DATE_ISO}" />
         <meta property="og:image" content="{COVER_IMAGE}" />
         <meta property="og:image:alt" content="{html.escape(SEO_TITLE)}" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="علی رستمی" />
         <meta property="og:locale" content="fa_IR" />
         <meta name="twitter:card" content="summary_large_image"/>
@@ -155,17 +158,16 @@ def main() -> None:
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="manifest" href="/site.webmanifest">
         <link rel="canonical" href="{CANONICAL}" />
-        {theme.VAZIRMATN_HEAD}
         <link rel="stylesheet" href="/css/style.min.css">
-        <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript>
-        <link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript>
+        <link rel="preload" href="/lib/fontawesome/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome/all.min.css"></noscript>
+        <link rel="preload" href="/lib/animate/animate-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate-subset.min.css"></noscript>
         <script type="application/ld+json">
 {json.dumps(ld_json, ensure_ascii=False, indent=4)}
 </script>
         <style>
-            #header-desktop, #header-mobile, .footer {{ direction: ltr; }}
+            .footer {{ direction: ltr; }}
             .post-page-fa {{
                 direction: rtl;
                 text-align: right;
@@ -338,7 +340,7 @@ def main() -> None:
                         <div class="post-meta">
                             <div class="post-meta-line">
                                 <span class="post-author">
-                                    <a href="/fa/" title="علی رستمی" rel="author" class="author">
+                                    <a href="/" title="علی رستمی" rel="author" class="author">
                                         <i class="fas fa-user-circle fa-fw" aria-hidden="true"></i> علی رستمی
                                     </a>
                                 </span>
@@ -405,13 +407,13 @@ def main() -> None:
                                     <div class="post-tags-wrap">{tags_html}</div>
                                 </section>
                                 <section>
-                                    <span><a href="/posts/">همه مقالات</a></span>&nbsp;|&nbsp;<span><a href="/fa/">خانه</a></span>
+                                    <span><a href="/posts/">همه مقالات</a></span>&nbsp;|&nbsp;<span><a href="/">خانه</a></span>
                                 </section>
                             </div>
 
                             <div class="post-nav">
-                                <a href="/aima-4e-persian/" class="prev" rel="prev" title="هوش مصنوعی: یک رویکرد مدرن — ترجمهٔ فارسی (AIMA 4e)">
-                                    <i class="fas fa-angle-right fa-fw" aria-hidden="true"></i> هوش مصنوعی: یک رویکرد مدرن (AIMA 4e)
+                                <a href="/posts/jensen-huang-nvidia/" class="prev" rel="prev" title="جنسن هوانگ و انویدیا؛ از انقلاب هوش مصنوعی تا بحران مدیریتی">
+                                    <i class="fas fa-angle-right fa-fw" aria-hidden="true"></i> جنسن هوانگ و انویدیا
                                 </a>
                             </div>
                         </div>
@@ -419,23 +421,9 @@ def main() -> None:
                 </div>
             </main>
 
-            <footer class="footer">
-                <div class="footer-container">
-                    <div class="footer-line">ایجاد شده توسط <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo 0.92.2">Hugo</a> | پوسته - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt 0.2.11"><i class="far fa-kiss-wink-heart fa-fw" aria-hidden="true"></i> LoveIt</a></div>
-                    <div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright fa-fw" aria-hidden="true"></i>2022 - <span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="/fa/">علی رستمی</a></span></div>
-                </div>
-            </footer>
-        </div>
+            {theme.FOOTER}
 
-        <div id="fixed-buttons">
-            <a href="#" id="back-to-top" class="fixed-button" title="برگشت به بالا">
-                <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
-            </a>
-        </div>
-        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script>
-        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.1/sharer.min.js"></script>
-        <script type="text/javascript">window.config={{"code":{{"copyTitle":"کپی به کلیپ بورد","maxShownLines":50}}}};</script>
-        <script type="text/javascript" src="/js/theme.min.js"></script>
+        {theme.SCRIPTS}
     </body>
 </html>
 """

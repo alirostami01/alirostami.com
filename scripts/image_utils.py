@@ -136,6 +136,42 @@ SOCIAL_CARDS: dict[str, SocialCard] = {
         alt_en="Jensen Huang, Nvidia co-founder and influential figure in artificial intelligence",
         presentation="portrait",
     ),
+    "why-donate-to-open-source-projects": SocialCard(
+        key="why-donate-to-open-source-projects",
+        filename="why-donate-to-open-source-projects.jpg",
+        title=("WHY DONATE TO", "OPEN SOURCE?"),
+        subtitle="HIDDEN COSTS  ·  SUSTAINABILITY  ·  FREEDOM",
+        badge="OPEN SOURCE  ·  COMMUNITY",
+        source_images=("images/posts/why-donate-to-open-source-projects.jpg",),
+        colors=("#081d2b", "#113d4f", "#f97316"),
+        alt_fa="چرا باید از نرم‌افزارهای رایگان و پروژه‌های متن‌باز حمایت مالی کنیم؟",
+        alt_en="Why donate to free and open-source software projects?",
+        presentation="portrait",
+    ),
+    "benefits-of-using-obsidian": SocialCard(
+        key="benefits-of-using-obsidian",
+        filename="benefits-of-using-obsidian.jpg",
+        title=("BENEFITS OF", "USING OBSIDIAN"),
+        subtitle="ZETTELKASTEN  ·  SYNCTHING  ·  NOTES",
+        badge="PRODUCTIVITY  ·  WORKFLOW",
+        source_images=("images/Ali.jpg",),
+        colors=("#141028", "#2d2252", "#8b5cf6"),
+        alt_fa="مزایای استفاده از Obsidian و روش یادداشت‌برداری زتل‌کاستن",
+        alt_en="Benefits of Using Obsidian and Zettelkasten note-taking",
+        presentation="portrait",
+    ),
+    "a-recap-of-last-year": SocialCard(
+        key="a-recap-of-last-year",
+        filename="a-recap-of-last-year.jpg",
+        title=("A RECAP OF", "LAST YEAR"),
+        subtitle="REFLECTION  ·  GROWTH  ·  ENGINEERING",
+        badge="YEAR IN REVIEW",
+        source_images=("images/Ali.jpg",),
+        colors=("#0b1b2b", "#1c3b57", "#38bdf8"),
+        alt_fa="مروری بر سال گذشته؛ رشد حرفه‌ای و تجربه‌های شخصی",
+        alt_en="A Recap of Last Year — personal and engineering reflections",
+        presentation="portrait",
+    ),
 }
 
 
@@ -154,6 +190,12 @@ def social_card_for_page(relative: str | Path) -> SocialCard:
         return SOCIAL_CARDS["home"]
     if "jensen-huang" in lowered:
         return SOCIAL_CARDS["jensen-huang"]
+    if "why-donate-to-open-source" in lowered:
+        return SOCIAL_CARDS["why-donate-to-open-source-projects"]
+    if "benefits-of-using-obsidian" in lowered:
+        return SOCIAL_CARDS["benefits-of-using-obsidian"]
+    if "a-recap-of-last-year" in lowered:
+        return SOCIAL_CARDS["a-recap-of-last-year"]
     if "support" in lowered:
         return SOCIAL_CARDS["support"]
     if lowered.startswith("software-architecture/") or "fundamentals-of-software-architecture" in lowered:

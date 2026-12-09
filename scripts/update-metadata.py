@@ -121,6 +121,10 @@ DESCRIPTIONS = {
         "روایت زندگی حرفه‌ای جنسن هوانگ و نقش او در رشد انویدیا و هوش مصنوعی؛ "
         "همراه با مرور مستندِ گزارش‌های نوامبر ۲۰۲۶ و تفکیک واقعیت از ادعا."
     ),
+    "posts/why-donate-to-open-source-projects/index.html": (
+        "چرا دونیت به پروژه‌های متن‌باز اهمیت دارد؟ با هزینه‌های پنهان نرم‌افزارهای رایگان، "
+        "نقش حمایت مالی کاربران و راه‌های کمک به توسعه‌دهندگان مستقل آشنا شوید."
+    ),
 }
 
 SOCIAL_TITLES = {
@@ -129,6 +133,7 @@ SOCIAL_TITLES = {
     "posts/a-recap-of-last-year/index.html": "A Recap of Last Year | Ali Rostami",
     "posts/benefits-of-using-obsidian/index.html": "Benefits of Using Obsidian | Ali Rostami",
     "posts/jensen-huang-nvidia/index.html": "جنسن هوانگ و انویدیا | روایت یک تحول و بحران مدیریتی",
+    "posts/why-donate-to-open-source-projects/index.html": "چرا باید از نرم‌افزارهای رایگان و پروژه‌های متن‌باز حمایت مالی کنیم؟",
     "support/index.html": "حمایت از پروژه‌های متن‌باز علی رستمی",
 }
 
@@ -139,6 +144,7 @@ ARTICLE_PAGES = {
     "posts/aima-4e-persian/index.html",
     "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
+    "posts/why-donate-to-open-source-projects/index.html",
 }
 BOOKS = {
     "aima-4e": {

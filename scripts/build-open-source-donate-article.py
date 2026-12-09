@@ -4,10 +4,13 @@
 import html
 import json
 import re
+import sys
 from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import theme  # noqa: E402
 MD_PATH = ROOT / "content" / "why-donate-to-open-source-projects.md"
 OUT_PATH = ROOT / "posts" / "why-donate-to-open-source-projects" / "index.html"
 
@@ -115,20 +118,7 @@ def main() -> None:
         f'<span class="post-tag-pill">{html.escape(k)}</span>' for k in KEYWORDS
     )
 
-    menu_items = (
-        '<a href="/software-architecture/" class="menu-item" title="مطالعه آنلاین کتاب مبانی معماری نرم‌افزار">'
-        '<i class="fas fa-cubes fa-fw" aria-hidden="true"></i> کتاب معماری نرم‌افزار</a>'
-        '<a href="/aima-4e/" class="menu-item" title="مطالعه آنلاین کتاب هوش مصنوعی AIMA 4e">'
-        '<i class="fas fa-brain fa-fw" aria-hidden="true"></i> کتاب هوش مصنوعی</a>'
-        '<a href="/persian-streams/" class="menu-item" title="افزونه فیلم و سریال ایرانی Persian Streams برای استرمیو">'
-        'افزونه استرمیو Persian Streams</a>'
-        '<a href="/persian-subtitles/" class="menu-item" title="افزونه زیرنویس فارسی Persian Subtitles برای استرمیو">'
-        'افزونه استرمیو Persian Subtitles</a>'
-        '<a href="/posts/" class="menu-item active" title="آرشیو مقالات و بلاگ">مقالات</a>'
-        '<a href="/support/" class="menu-item" title="حمایت از پروژه‌ها">'
-        '<i class="fas fa-heart fa-fw" style="color:#e0245e;" aria-hidden="true"></i> حمایت</a>'
-    )
-
+    header_html = theme.header(active="/posts/")
     full_html = f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
     <head>
@@ -165,9 +155,7 @@ def main() -> None:
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         <link rel="manifest" href="/site.webmanifest">
         <link rel="canonical" href="{CANONICAL}" />
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+        {theme.VAZIRMATN_HEAD}
         <link rel="stylesheet" href="/css/style.min.css">
         <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.1.1/css/all.min.css"></noscript>
@@ -341,41 +329,7 @@ def main() -> None:
     </head>
     <body data-header-desktop="fixed" data-header-mobile="auto">
         <script type="text/javascript">(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
-        <div id="mask"></div>
-        <div class="wrapper">
-            <header class="desktop" id="header-desktop">
-                <div class="header-wrapper">
-                    <div class="header-title">
-                        <a href="/fa/" title="علی رستمی">علی رستمی</a>
-                    </div>
-                    <div class="menu">
-                        <div class="menu-inner">
-                            {menu_items}
-                            <a href="javascript:void(0);" class="menu-item theme-switch" title="تغییر ظاهر">
-                                <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </header>
-            <header class="mobile" id="header-mobile">
-                <div class="header-container">
-                    <div class="header-wrapper">
-                        <div class="header-title">
-                            <a href="/fa/" title="علی رستمی">علی رستمی</a>
-                        </div>
-                        <div class="menu-toggle" id="menu-toggle-mobile">
-                            <span></span><span></span><span></span>
-                        </div>
-                    </div>
-                    <div class="menu" id="menu-mobile">
-                        {menu_items}
-                        <a href="javascript:void(0);" class="menu-item theme-switch" title="تغییر ظاهر">
-                            <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </header>
+        {header_html}
 
             <main class="main">
                 <div class="container">

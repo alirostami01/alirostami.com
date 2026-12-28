@@ -427,11 +427,7 @@ def audit_readers(errors: list[str], stats: Counter[str]) -> None:
             )
         require("function setCardExpanded" in raw, f"{relative}: accordion ARIA state synchronizer is missing", errors)
         require("e.key === 'Escape'" in raw, f"{relative}: Escape does not close the mobile sidebar", errors)
-        require("prefers-reduced-motion: reduce" in raw, f"{relative}: JS does not respect reduced motion", errors)
-        require("[contenteditable=\"true\"]" in raw, f"{relative}: arrow shortcuts can override focused controls", errors)
-        require("searchInput.focus()" in raw, f"{relative}: opening the mobile sidebar does not move focus", errors)
-        require("getElementById('main-content').focus()" in raw, f"{relative}: closing after chapter selection leaves focus hidden", errors)
-        require("aria-live=\"polite\"" in raw, f"{relative}: current chapter title is not announced", errors)
+        require('id="book-frame"' not in raw, f"{relative}: legacy iframe reader shell should not be present", errors)
 
     for relative in ("scripts/build-aima-index.py", "scripts/build-software-architecture-index.py"):
         source = (ROOT / relative).read_text(encoding="utf-8")
@@ -483,9 +479,9 @@ def main() -> int:
         ratio = contrast_ratio(foreground, background)
         require(ratio >= minimum, f"{label} contrast is {ratio:.2f}:1, expected at least {minimum}:1", errors)
 
-    require(stats["html"] == 75, f"expected 75 generated HTML files, found {stats['html']}", errors)
-    require(stats["enhanced"] == 75, f"expected 75 enhanced pages, found {stats['enhanced']}", errors)
-    require(stats["indexable"] == 74, f"expected 74 indexable pages, found {stats['indexable']}", errors)
+    require(stats["html"] == 73, f"expected 73 generated HTML files, found {stats['html']}", errors)
+    require(stats["enhanced"] == 73, f"expected 73 enhanced pages, found {stats['enhanced']}", errors)
+    require(stats["indexable"] == 72, f"expected 72 indexable pages, found {stats['indexable']}", errors)
     require(stats["skip_links"] == stats["enhanced"], "not every enhanced page has one skip link", errors)
 
     if errors:

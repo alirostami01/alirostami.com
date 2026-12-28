@@ -61,18 +61,19 @@ def build_table_rows():
     </td>
 </tr>""")
         else:
-            online_link = f"/software-architecture/#{SOFTWARE_ARCHITECTURE_CANONICAL_STEMS[ch_idx]}"
+            online_link = f"/software-architecture/{SOFTWARE_ARCHITECTURE_CANONICAL_STEMS[ch_idx]}"
             gh_md = f"{GITHUB_REPO}/blob/main/markdown/{'chapter-' + num if num != 'پیوست' else 'appendix'}.md"
             gh_html = f"{GITHUB_REPO}/blob/main/html/{filename}"
             gh_pdf = f"{GITHUB_REPO}/raw/main/pdf/chapters/{'chapter-' + num if num != 'پیوست' else 'appendix'}.pdf"
             pages_str = f" <sub>({pages} ص)</sub>" if pages else ""
+            chapter_label = f"فصل {num}: {title_fa}" if num != "پیوست" else f"پیوست: {title_fa}"
             rows.append(f"""<tr>
 <td><code>{num}</code></td>
 <td>
     <strong><a href="{online_link}">{title_fa}</a></strong><br>
     <sub dir="ltr" style="color: #64748b;">{title_en}</sub>
 </td>
-<td><a href="{online_link}" class="reader-pill"><i class="fas fa-book-reader"></i> خواندن آنلاین</a></td>
+<td><a href="{online_link}" class="reader-pill"><i class="fas fa-book-reader" aria-hidden="true"></i> خواندن آنلاین<span class="sr-only">: {chapter_label} از کتاب مبانی معماری نرم‌افزار</span></a></td>
 <td><a href="{gh_md}" target="_blank" rel="noopener noreferrer">Markdown</a></td>
 <td><a href="{gh_pdf}" target="_blank" rel="noopener noreferrer">PDF{pages_str}</a></td>
 </tr>""")

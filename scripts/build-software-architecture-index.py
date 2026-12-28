@@ -369,10 +369,10 @@ def process_chapters():
   if (window.self === window.top) {{
     window.addEventListener('DOMContentLoaded', function() {{
       var b = document.createElement('a');
-      b.href = '/software-architecture/#{route}';
+      b.href = '/software-architecture/';
       b.target = '_top';
       b.style.cssText = 'position:fixed;bottom:22px;left:22px;background:#1e293b;color:#fff;padding:9px 16px;border-radius:24px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;font-size:13px;font-family:Tahoma,sans-serif;z-index:99999;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);';
-      b.innerHTML = '📖 باز کردن در کتابخوان با سایدبار';
+      b.innerHTML = '📖 فهرست فصل‌های کتاب';
       document.body.appendChild(b);
     }});
   }}
@@ -392,7 +392,7 @@ def process_chapters():
             )
             content = re.sub(
                 r"b\.href = 'index\.html#[^']+';",
-                f"b.href = '/software-architecture/#{route}';",
+                f"b.href = '/software-architecture/';",
                 content,
                 count=1,
             )
@@ -473,6 +473,54 @@ def build_reader_index(chapters):
             """)
 
     sidebar_content = "\n".join(sidebar_items_html)
+
+    toc_parts_html = []
+    for part in PARTS:
+        part_chapters = [
+            c for c in chapters
+            if part["range"][0] <= c["ch_num"] <= part["range"][1]
+        ]
+        if not part_chapters:
+            continue
+        cards = []
+        for c in part_chapters:
+            sec_items = [
+                f'<li><a href="/software-architecture/{c["filename"]}{s["href"]}">{html.escape(s["title"])}</a></li>'
+                for s in c["sections"][:6]
+            ]
+            more_count = max(0, len(c["sections"]) - 6)
+            more_html = (
+                f'<li class="toc-more"><a href="/software-architecture/{c["filename"]}">و {more_count} بخش دیگر…</a></li>'
+                if more_count
+                else ""
+            )
+            sec_list = (
+                f'<ul class="toc-sections">{"".join(sec_items)}{more_html}</ul>'
+                if sec_items
+                else ""
+            )
+            cards.append(f"""
+            <article class="toc-card">
+                <div class="toc-card-head">
+                    <span class="toc-badge">{c['badge']}</span>
+                    <h2><a href="/software-architecture/{c['filename']}">{html.escape(c['short_title'])}</a></h2>
+                </div>
+                {sec_list}
+                <div class="toc-card-foot">
+                    <a class="toc-read-link" href="/software-architecture/{c['filename']}">مطالعهٔ کامل فصل <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            """)
+        toc_parts_html.append(f"""
+        <section class="toc-part" aria-labelledby="toc-{part['id']}">
+            <div class="toc-part-head">
+                <h2 id="toc-{part['id']}">{part['title']}</h2>
+                <p>{part['desc']}</p>
+            </div>
+            <div class="toc-grid">{"".join(cards)}</div>
+        </section>
+        """)
+    toc_sections_html = "\n".join(toc_parts_html)
     chapters_json = json.dumps(chapters, ensure_ascii=False)
     legacy_routes_json = json.dumps(SOFTWARE_ARCHITECTURE_READER_ALIASES, ensure_ascii=False)
 
@@ -1116,55 +1164,56 @@ def build_reader_index(chapters):
 
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Main Content Reader -->
+    <!-- Main Content TOC (Static, Crawlable, No iframe) -->
     <main class="reader-content" id="main-content" tabindex="-1">
-        <h1 class="sr-only">مطالعه آنلاین مبانی معماری نرم‌افزار، ویرایش دوم</h1>
-        <div class="reader-toolbar">
-            <div class="toolbar-title" id="current-title" aria-live="polite" aria-atomic="true">
-                <i class="fas fa-book-open" style="color:var(--accent);"></i>
-                <span id="title-text">فصل ۱: مقدمه</span>
-            </div>
-            <div class="toolbar-nav">
-                <button type="button" class="btn-tool" id="btn-prev-chapter" title="فصل قبلی (کلید ←)">
-                    <i class="fas fa-chevron-right fa-fw" aria-hidden="true"></i>
-                    <span>قبلی</span>
-                </button>
-                <button type="button" class="btn-tool" id="btn-next-chapter" title="فصل بعدی (کلید →)">
-                    <span>بعدی</span>
-                    <i class="fas fa-chevron-left fa-fw" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-tool" id="btn-refresh-frame" title="بارگذاری مجدد این فصل" aria-label="بارگذاری مجدد فصل جاری">
-                    <i class="fas fa-redo fa-fw" aria-hidden="true"></i>
-                </button>
-                <a class="btn-tool" id="btn-direct-link" href="{chapters[0]['filename']}" target="_blank" rel="noopener noreferrer" title="باز کردن در برگهٔ جداگانه" aria-label="باز کردن فصل جاری در برگهٔ جداگانه">
-                    <i class="fas fa-external-link-alt fa-fw" aria-hidden="true"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="frame-container">
-            <iframe id="book-frame" name="book-frame" src="{chapters[0]['filename']}" title="کتابخوان معماری نرم‌افزار"></iframe>
+        <div class="toc-page">
+            <section class="toc-hero">
+                <h1>مبانی معماری نرم‌افزار: رویکردی مهندسی و مدرن (ویرایش دوم)</h1>
+                <p>نسخهٔ وب و فهرست کامل ترجمهٔ فارسی کتاب <em>Fundamentals of Software Architecture</em> اثر مارک ریچاردز و نیل فورد. هر فصل در یک صفحهٔ مستقل با آدرس یکتا و قابل‌ایندکس منتشر شده است.</p>
+                <div class="toc-hero-actions">
+                    <a href="/software-architecture/{chapters[0]['filename']}" class="btn-header primary"><i class="fas fa-book-open fa-fw" aria-hidden="true"></i> شروع مطالعه از فصل اول</a>
+                    <a href="/fundamentals-of-software-architecture-persian/" class="btn-header"><i class="fas fa-info-circle fa-fw" aria-hidden="true"></i> دربارهٔ پروژه و معرفی کتاب</a>
+                    <a href="https://github.com/alirostami01/Fundamentals-of-Software-Architecture_-A-Modern-Engineering-Approach/raw/main/pdf/book.pdf" target="_blank" rel="noopener noreferrer" class="btn-header"><i class="fas fa-file-pdf fa-fw" aria-hidden="true"></i> دانلود کل کتاب PDF</a>
+                </div>
+            </section>
+            {toc_sections_html}
         </div>
     </main>
 </div>
 
-<script>
-    const CHAPTERS = {chapters_json};
-    const LEGACY_ROUTES = {legacy_routes_json};
+<style>
+    .reader-content {{ overflow-y: auto; }}
+    .toc-page {{ max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }}
+    .toc-hero {{ background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.6rem 1.8rem; margin-bottom: 1.6rem; }}
+    .toc-hero h1 {{ margin: 0 0 .6rem; font-size: 1.6rem; font-weight: 800; line-height: 1.5; }}
+    .toc-hero p {{ margin: 0 0 1.2rem; color: var(--text-muted); line-height: 1.9; }}
+    .toc-hero-actions {{ display: flex; flex-wrap: wrap; gap: .6rem; }}
+    .toc-part {{ margin-bottom: 2rem; }}
+    .toc-part-head {{ margin-bottom: .9rem; }}
+    .toc-part-head h2 {{ margin: 0 0 .25rem; font-size: 1.22rem; font-weight: 800; }}
+    .toc-part-head p {{ margin: 0; font-size: .92rem; color: var(--text-muted); }}
+    .toc-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }}
+    .toc-card {{ background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: .7rem; }}
+    .toc-card-head {{ display: flex; align-items: flex-start; gap: .55rem; }}
+    .toc-badge {{ flex-shrink: 0; font-size: .75rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }}
+    .toc-card h2 {{ margin: 0; font-size: 1.02rem; line-height: 1.55; }}
+    .toc-card h2 a {{ color: var(--text-main); text-decoration: none; }}
+    .toc-card h2 a:hover {{ color: var(--accent); }}
+    .toc-sections {{ list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .86rem; }}
+    .toc-sections a {{ color: var(--text-muted); text-decoration: none; }}
+    .toc-sections a:hover {{ color: var(--accent); text-decoration: underline; }}
+    .toc-more a {{ font-weight: 600; color: var(--accent); }}
+    .toc-card-foot {{ margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--border-color); }}
+    .toc-read-link {{ font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }}
+    .toc-read-link:hover {{ text-decoration: underline; }}
+</style>
 
-    let currentChapterIdx = 0;
-    const iframe = document.getElementById('book-frame');
-    const titleText = document.getElementById('title-text');
-    const btnPrev = document.getElementById('btn-prev-chapter');
-    const btnNext = document.getElementById('btn-next-chapter');
-    const btnDirect = document.getElementById('btn-direct-link');
-    const btnRefresh = document.getElementById('btn-refresh-frame');
+<script>
     const sidebar = document.getElementById('reader-sidebar');
     const backdrop = document.getElementById('sidebar-backdrop');
     const searchInput = document.getElementById('sidebar-search');
     const sidebarToggle = document.getElementById('btn-toggle-sidebar');
     const themeToggle = document.getElementById('btn-theme-toggle');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function setCardExpanded(card, expanded) {{
         if (!card) return;
@@ -1177,137 +1226,13 @@ def build_reader_index(chapters):
         themeToggle.setAttribute('aria-pressed', document.body.getAttribute('theme') === 'dark' ? 'true' : 'false');
     }}
 
-    function syncThemeToFrame() {{
-        const theme = document.body.getAttribute('theme') || 'light';
-        try {{
-            if (iframe.contentWindow) {{
-                iframe.contentWindow.postMessage({{ theme: theme }}, '*');
-                const doc = iframe.contentDocument || iframe.contentWindow.document;
-                if (doc && doc.documentElement) {{
-                    doc.documentElement.setAttribute('theme', theme);
-                    doc.documentElement.setAttribute('data-theme', theme);
-                }}
-            }}
-        }} catch(e) {{}}
-    }}
-
-    iframe.addEventListener('load', () => {{
-        syncThemeToFrame();
-        try {{
-            const win = iframe.contentWindow;
-            win.addEventListener('hashchange', () => {{
-                updateActiveSectionLink(win.location.hash);
-            }});
-        }} catch(e) {{}}
-    }});
-
-    function loadChapter(idx, hash = '') {{
-        if (idx < 0 || idx >= CHAPTERS.length) return;
-        currentChapterIdx = idx;
-        const ch = CHAPTERS[idx];
-
-        titleText.textContent = `${{ch.badge}}: ${{ch.short_title}}`;
-        document.title = `${{ch.badge}}: ${{ch.short_title}} — مبانی معماری نرم‌افزار`;
-        iframe.title = `متن ${{ch.badge}}: ${{ch.short_title}}`;
-
-        btnPrev.disabled = (idx === 0);
-        btnNext.disabled = (idx === CHAPTERS.length - 1);
-        btnDirect.href = ch.filename + hash;
-
-        // Update active chapter in sidebar.
-        document.querySelectorAll('.ch-card').forEach(card => card.classList.remove('active'));
-        document.querySelectorAll('.ch-title-link, .sec-link').forEach(link => link.removeAttribute('aria-current'));
-        const activeTitleLink = document.querySelector(`.ch-title-link[data-idx="${{idx}}"]`);
-        if (activeTitleLink) activeTitleLink.setAttribute('aria-current', 'page');
-        const activeCard = document.getElementById(`ch-item-${{idx}}`);
-        if (activeCard) {{
-            activeCard.classList.add('active');
-            setCardExpanded(activeCard, true);
-            if (window.innerWidth > 900) {{
-                activeCard.scrollIntoView({{ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }});
-            }}
-        }}
-
-        // Update iframe source
-        const targetSrc = ch.filename + hash;
-        if (iframe.getAttribute('src') !== targetSrc) {{
-            iframe.src = targetSrc;
-        }} else if (hash) {{
-            try {{
-                iframe.contentWindow.location.hash = hash;
-            }} catch(e) {{
-                iframe.src = targetSrc;
-            }}
-        }}
-
-        // Update URL hash
-        const stateHash = '#' + ch.filename + (hash ? hash : '');
-        if (location.hash !== stateHash) {{
-            history.replaceState(null, '', stateHash);
-        }}
-
-        updateActiveSectionLink(hash);
-        const sidebarWasOpen = sidebar.classList.contains('open');
-        closeSidebar();
-        if (sidebarWasOpen) document.getElementById('main-content').focus();
-    }}
-
-    function updateActiveSectionLink(hash) {{
-        const titleLink = document.querySelector(`.ch-title-link[data-idx="${{currentChapterIdx}}"]`);
-        if (titleLink) titleLink.setAttribute('aria-current', 'page');
-        document.querySelectorAll('.sec-link').forEach(link => {{
-            link.classList.remove('active');
-            link.removeAttribute('aria-current');
-        }});
-        if (hash) {{
-            const link = document.querySelector(`.sec-link[data-ch-idx="${{currentChapterIdx}}"][data-hash="${{hash}}"]`);
-            if (link) {{
-                link.classList.add('active');
-                link.setAttribute('aria-current', 'location');
-                document.querySelector(`.ch-title-link[data-idx="${{currentChapterIdx}}"]`)?.removeAttribute('aria-current');
-            }}
-        }}
-    }}
-
-    // Chapter header click accordion & load
-    document.querySelectorAll('.ch-header').forEach(header => {{
-        header.addEventListener('click', (e) => {{
-            const idx = parseInt(header.getAttribute('data-idx'));
-            const card = header.closest('.ch-card');
-
-            if (e.target.closest('.ch-chevron')) {{
-                setCardExpanded(card, !card.classList.contains('expanded'));
-                return;
-            }}
-
-            e.preventDefault();
+    document.querySelectorAll('.ch-chevron').forEach(btn => {{
+        btn.addEventListener('click', () => {{
+            const card = btn.closest('.ch-card');
             setCardExpanded(card, !card.classList.contains('expanded'));
-            loadChapter(idx);
         }});
     }});
 
-    // Section sub-link click
-    document.querySelectorAll('.sec-link').forEach(link => {{
-        link.addEventListener('click', (e) => {{
-            e.preventDefault();
-            const idx = parseInt(link.getAttribute('data-ch-idx'));
-            const hash = link.getAttribute('data-hash') || '';
-            loadChapter(idx, hash);
-        }});
-    }});
-
-    // Toolbar Navigation Buttons
-    btnPrev.addEventListener('click', () => {{
-        if (currentChapterIdx > 0) loadChapter(currentChapterIdx - 1);
-    }});
-    btnNext.addEventListener('click', () => {{
-        if (currentChapterIdx < CHAPTERS.length - 1) loadChapter(currentChapterIdx + 1);
-    }});
-    btnRefresh.addEventListener('click', () => {{
-        iframe.src = iframe.src;
-    }});
-
-    // Expand/Collapse All
     document.getElementById('btn-expand-all').addEventListener('click', () => {{
         document.querySelectorAll('.ch-card').forEach(c => setCardExpanded(c, true));
     }});
@@ -1315,44 +1240,36 @@ def build_reader_index(chapters):
         document.querySelectorAll('.ch-card').forEach(c => setCardExpanded(c, false));
     }});
 
-    // Instant Sidebar Search Filter
     searchInput.addEventListener('input', (e) => {{
         const q = e.target.value.trim().toLowerCase();
-        if (!q) {{
-            document.querySelectorAll('.ch-card').forEach(card => card.style.display = '');
-            document.querySelectorAll('.sec-item').forEach(sec => sec.style.display = '');
-            document.querySelectorAll('.part-header').forEach(p => p.style.display = '');
-            return;
-        }}
-        document.querySelectorAll('.part-header').forEach(p => p.style.display = 'none');
         document.querySelectorAll('.ch-card').forEach(card => {{
-            const title = card.querySelector('.ch-title').textContent.toLowerCase();
-            const badge = card.querySelector('.ch-badge').textContent.toLowerCase();
-            let matchesSec = false;
-            card.querySelectorAll('.sec-item').forEach(sec => {{
-                const sText = sec.textContent.toLowerCase();
-                if (sText.includes(q)) {{
-                    sec.style.display = '';
-                    matchesSec = true;
-                }} else {{
-                    sec.style.display = 'none';
-                }}
-            }});
-            if (title.includes(q) || badge.includes(q) || matchesSec) {{
+            if (!q) {{
                 card.style.display = '';
-                setCardExpanded(card, true);
+                card.querySelectorAll('.sec-item').forEach(li => li.style.display = '');
+                setCardExpanded(card, false);
+                return;
+            }}
+            const titleText = card.querySelector('.ch-title').textContent.toLowerCase();
+            const titleMatch = titleText.includes(q);
+            let anySecMatch = false;
+            card.querySelectorAll('.sec-item').forEach(li => {{
+                const match = li.textContent.toLowerCase().includes(q);
+                li.style.display = (match || titleMatch) ? '' : 'none';
+                if (match) anySecMatch = true;
+            }});
+            if (titleMatch || anySecMatch) {{
+                card.style.display = '';
+                if (anySecMatch) setCardExpanded(card, true);
             }} else {{
                 card.style.display = 'none';
             }}
         }});
     }});
 
-    // Mobile Sidebar Drawer
     function openSidebar() {{
         sidebar.classList.add('open');
         backdrop.classList.add('open');
         sidebarToggle.setAttribute('aria-expanded', 'true');
-        searchInput.focus();
     }}
     function closeSidebar(restoreFocus = false) {{
         const wasOpen = sidebar.classList.contains('open');
@@ -1364,7 +1281,6 @@ def build_reader_index(chapters):
     sidebarToggle.addEventListener('click', openSidebar);
     backdrop.addEventListener('click', () => closeSidebar(true));
 
-    // Theme Switcher Button
     themeToggle.addEventListener('click', () => {{
         const current = document.body.getAttribute('theme');
         const next = current === 'dark' ? 'light' : 'dark';
@@ -1372,42 +1288,11 @@ def build_reader_index(chapters):
         document.body.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
         syncThemeButton();
-        syncThemeToFrame();
     }});
     syncThemeButton();
 
-    // Deep link from Hash on initial load
-    window.addEventListener('DOMContentLoaded', () => {{
-        const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
-        if (hash) {{
-            let targetFile = hash;
-            let targetHash = '';
-            if (hash.includes('#')) {{
-                const p = hash.split('#');
-                targetFile = p[0];
-                targetHash = '#' + p[1];
-            }}
-            targetFile = targetFile.replace(/\.html$/, '');
-            targetFile = LEGACY_ROUTES[targetFile] || targetFile;
-            const idx = CHAPTERS.findIndex(c => c.filename === targetFile);
-            if (idx !== -1) {{
-                loadChapter(idx, targetHash);
-                return;
-            }}
-        }}
-        loadChapter(0);
-    }});
-
-    // Keyboard shortcuts never override native controls or modified key commands.
     document.addEventListener('keydown', (e) => {{
-        if (e.key === 'Escape') {{
-            closeSidebar(true);
-            return;
-        }}
-        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (e.target.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
-        if (e.key === 'ArrowLeft') btnNext.click();
-        if (e.key === 'ArrowRight') btnPrev.click();
+        if (e.key === 'Escape') closeSidebar(true);
     }});
 </script>
 </body>

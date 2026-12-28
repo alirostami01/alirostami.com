@@ -113,20 +113,15 @@ def main() -> int:
         if (ROOT / tree).exists():
             errors.append(f"retired route tree still exists: {tree}/")
 
-    # Both Hugo entry points must describe the same single-site build and must
-    # prevent taxonomy and term pages from being regenerated.
-    config_bytes: list[bytes] = []
-    for config_name in ("config.toml", "hugo.toml"):
-        config_path = ROOT / config_name
-        config_bytes.append(config_path.read_bytes())
-        config = tomllib.loads(config_bytes[-1].decode("utf-8"))
-        if "languages" in config:
-            errors.append(f"{config_name}: multilingual [languages] table is retired")
-        disabled_kinds = set(config.get("disableKinds", []))
-        if not {"taxonomy", "term"}.issubset(disabled_kinds):
-            errors.append(f"{config_name}: taxonomy and term output must be disabled")
-    if config_bytes[0] != config_bytes[1]:
-        errors.append("config.toml and hugo.toml are out of sync")
+    # The single Hugo entry point must prevent taxonomy and term pages from
+    # being regenerated.
+    config_path = ROOT / "hugo.toml"
+    config = tomllib.loads(config_path.read_text(encoding="utf-8"))
+    if "languages" in config:
+        errors.append("hugo.toml: multilingual [languages] table is retired")
+    disabled_kinds = set(config.get("disableKinds", []))
+    if not {"taxonomy", "term"}.issubset(disabled_kinds):
+        errors.append("hugo.toml: taxonomy and term output must be disabled")
 
     generated_sources = (
         "layouts/summary.html",

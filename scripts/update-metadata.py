@@ -113,14 +113,6 @@ DESCRIPTIONS = {
         "Explore the practical benefits of Obsidian for connected note-taking, "
         "personal knowledge management, Markdown workflows, and a durable second brain."
     ),
-    "posts/aima-4e-persian/index.html": (
-        "معرفی پروژهٔ ترجمهٔ فارسی ویرایش چهارم کتاب هوش مصنوعی: رویکردی نوین اثر "
-        "راسل و نورویگ؛ همراه مطالعهٔ آنلاین، PDF و سورس کامل."
-    ),
-    "posts/fundamentals-of-software-architecture-persian/index.html": (
-        "معرفی ترجمهٔ فارسی ویرایش دوم کتاب مبانی معماری نرم‌افزار اثر مارک ریچاردز "
-        "و نیل فورد؛ همراه مطالعهٔ آنلاین، PDF و سورس متن‌باز."
-    ),
     "posts/jensen-huang-nvidia/index.html": (
         "روایت زندگی حرفه‌ای جنسن هوانگ و نقش او در رشد انویدیا و هوش مصنوعی؛ "
         "همراه با مرور مستندِ گزارش‌های نوامبر ۲۰۲۶ و تفکیک واقعیت از ادعا."
@@ -150,8 +142,6 @@ ARCHIVE_PAGES = {"posts/index.html"}
 ARTICLE_PAGES = {
     "posts/a-recap-of-last-year/index.html",
     "posts/benefits-of-using-obsidian/index.html",
-    "posts/aima-4e-persian/index.html",
-    "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
     "posts/why-donate-to-open-source-projects/index.html",
     "survival-for-beginners-persian/index.html",

@@ -166,7 +166,7 @@ def main() -> None:
     raw = raw.replace("هوش مصنوعی: یک رویکرد مدرن — ترجمهٔ فارسی (AIMA 4e) - علی رستمی", f"{TITLE} - علی رستمی", 1)
     raw = raw.replace('2026-10-20T12:00:00+03:30', PUBLISHED)
     raw = raw.replace(
-        "https://www.alirostami.com/posts/aima-4e-persian/",
+        "https://www.alirostami.com/aima-4e-persian/",
         "https://www.alirostami.com/posts/jensen-huang-nvidia/",
         1,
     )

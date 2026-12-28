@@ -102,30 +102,12 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("Support the site’s open-source projects", "/support/"),
         ),
     ),
-    "posts/aima-4e-persian/index.html": (
-        "مسیرهای مرتبط با این ترجمه",
-        (
-            ("مستندات ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
-            ("مطالعهٔ آنلاین ترجمهٔ فارسی AIMA", "/aima-4e/"),
-            ("معرفی ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/posts/fundamentals-of-software-architecture-persian/"),
-            ("همهٔ مقاله‌ها و یادداشت‌های پروژه", "/posts/"),
-        ),
-    ),
-    "posts/fundamentals-of-software-architecture-persian/index.html": (
-        "مسیرهای مرتبط با این ترجمه",
-        (
-            ("مستندات ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
-            ("مطالعهٔ آنلاین مبانی معماری نرم‌افزار", "/software-architecture/"),
-            ("معرفی ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
-            ("همهٔ مقاله‌ها و یادداشت‌های پروژه", "/posts/"),
-        ),
-    ),
     "posts/jensen-huang-nvidia/index.html": (
         "مطالعهٔ بیشتر دربارهٔ فناوری و هوش مصنوعی",
         (
-            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
+            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
             ("مقاله‌های دیگر و یادداشت‌های سایت", "/posts/"),
-            ("پروژهٔ ترجمهٔ مبانی معماری نرم‌افزار", "/posts/fundamentals-of-software-architecture-persian/"),
+            ("پروژهٔ ترجمهٔ مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("صفحهٔ اصلی سایت", "/"),
         ),
     ),
@@ -134,15 +116,15 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         (
             ("صفحهٔ حمایت مالی از پروژه‌های متن‌باز", "/support/"),
             ("مقاله‌های دیگر و یادداشت‌های سایت", "/posts/"),
-            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
+            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
             ("صفحهٔ اصلی سایت", "/"),
         ),
     ),
     "survival-for-beginners-persian/index.html": (
         "مطالعهٔ بیشتر و سایر کتاب‌های فارسی",
         (
-            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
-            ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/posts/fundamentals-of-software-architecture-persian/"),
+            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
+            ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("حمایت از ترجمه و پروژه‌های متن‌باز", "/support/"),
             ("مقاله‌های دیگر و یادداشت‌های سایت", "/posts/"),
         ),
@@ -151,7 +133,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         "مطالب مرتبط با پروژهٔ AIMA",
         (
             ("مطالعهٔ آنلاین ترجمهٔ فارسی AIMA، ویرایش چهارم", "/aima-4e/"),
-            ("معرفی و گزارش پروژهٔ ترجمهٔ فارسی AIMA", "/posts/aima-4e-persian/"),
+            ("معرفی و گزارش پروژهٔ ترجمهٔ فارسی AIMA", "/aima-4e-persian/"),
             ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("حمایت از ادامهٔ ترجمه‌ها و پروژه‌های متن‌باز", "/support/"),
         ),
@@ -160,7 +142,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         "مطالب مرتبط با کتاب معماری نرم‌افزار",
         (
             ("مطالعهٔ آنلاین مبانی معماری نرم‌افزار، ویرایش دوم", "/software-architecture/"),
-            ("معرفی و گزارش پروژهٔ ترجمهٔ معماری نرم‌افزار", "/posts/fundamentals-of-software-architecture-persian/"),
+            ("معرفی و گزارش پروژهٔ ترجمهٔ معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
             ("حمایت از ادامهٔ ترجمه‌ها و پروژه‌های متن‌باز", "/support/"),
         ),
@@ -438,12 +420,12 @@ def update_posts_archive(raw: str) -> str:
         re.IGNORECASE,
     )
     raw, aima_count = aima_pattern.subn(
-        r"\1/posts/aima-4e-persian/\2",
+        r"\1/aima-4e-persian/\2",
         raw,
         count=1,
     )
     normalized_aima = re.findall(
-        r'<a\b[^>]*\bhref=["\']/posts/aima-4e-persian/["\'][^>]*\bclass=["\'][^"\']*\barchive-item-link\b',
+        r'<a\b[^>]*\bhref=["\']/aima-4e-persian/["\'][^>]*\bclass=["\'][^"\']*\barchive-item-link\b',
         raw,
         flags=re.IGNORECASE,
     )
@@ -463,7 +445,7 @@ def update_posts_archive(raw: str) -> str:
                     </article>
                     <!-- internal-post-archive-entry:start -->
                     <article class="archive-item">
-                        <a href="/posts/fundamentals-of-software-architecture-persian/" class="archive-item-link">مبانی معماری نرم‌افزار: رویکردی مهندسی و مدرن — ترجمهٔ فارسی</a>
+                        <a href="/fundamentals-of-software-architecture-persian/" class="archive-item-link">مبانی معماری نرم‌افزار: رویکردی مهندسی و مدرن — ترجمهٔ فارسی</a>
                         <span class="archive-item-date">10-24</span>
                     </article>
                     <!-- internal-post-archive-entry:end -->"""

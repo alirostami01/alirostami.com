@@ -35,9 +35,7 @@ RELATED_PAGES = {
     "persian-subtitles/index.html",
     "persian-captcha-kit/index.html",
     "posts/a-recap-of-last-year/index.html",
-    "posts/aima-4e-persian/index.html",
     "posts/benefits-of-using-obsidian/index.html",
-    "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
     "posts/why-donate-to-open-source-projects/index.html",
     "survival-for-beginners-persian/index.html",
@@ -450,7 +448,7 @@ def audit_chapter_navigation(
 def main() -> None:
     parsed_pages = all_html_pages()
     pages = discover_indexable(parsed_pages)
-    require(len(pages) == 74, f"expected 74 canonical indexable pages, found {len(pages)}")
+    require(len(pages) == 72, f"expected 72 canonical indexable pages, found {len(pages)}")
     require(file_for_url(HOME_URL) in pages, "canonical home page is not indexable")
 
     file_to_canonical = {path: canonical for path, canonical in pages.items()}
@@ -592,7 +590,7 @@ def main() -> None:
     require(len(posts_anchors) == 1, "posts/index.html: managed book-article entry must contain one link")
     if posts_anchors:
         require(
-            posts_anchors[0].href == "/posts/fundamentals-of-software-architecture-persian/",
+            posts_anchors[0].href == "/fundamentals-of-software-architecture-persian/",
             "posts/index.html: architecture article entry points to the wrong URL",
         )
         require(
@@ -610,8 +608,8 @@ def main() -> None:
     }
     for article_url in (
         "/posts/jensen-huang-nvidia/",
-        "/posts/aima-4e-persian/",
-        "/posts/fundamentals-of-software-architecture-persian/",
+        "/aima-4e-persian/",
+        "/fundamentals-of-software-architecture-persian/",
     ):
         require(article_url in archive_targets, f"posts/index.html: missing canonical article listing {article_url}")
 

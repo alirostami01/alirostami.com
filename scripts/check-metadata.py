@@ -39,7 +39,11 @@ BOOK_PAGES = {
     "fundamentals-of-software-architecture-persian/index.html",
     "software-architecture/index.html",
 }
-SOFTWARE_PAGES = {"persian-streams/index.html", "persian-subtitles/index.html"}
+SOFTWARE_PAGES = {
+    "persian-captcha-kit/index.html",
+    "persian-streams/index.html",
+    "persian-subtitles/index.html",
+}
 ARTICLE_PAGES = {
     "posts/a-recap-of-last-year/index.html",
     "posts/aima-4e-persian/index.html",
@@ -661,16 +665,16 @@ def main() -> int:
         if actual != expected:
             errors.append(f"{root}: chapter positions are incomplete: {actual!r}")
 
-    if len(pages) != 73:
-        errors.append(f"expected 73 indexable pages, found {len(pages)}")
+    if len(pages) != 74:
+        errors.append(f"expected 74 indexable pages, found {len(pages)}")
     if article_count != 64:
         errors.append(f"expected 64 article social previews, found {article_count}")
-    if locale_counts != Counter({"fa_IR": 70, "en_US": 3}):
+    if locale_counts != Counter({"fa_IR": 71, "en_US": 3}):
         errors.append(f"unexpected locale distribution: {dict(locale_counts)!r}")
     if type_counts["Chapter"] != 57:
         errors.append(f"expected 57 Chapter nodes, found {type_counts['Chapter']}")
-    if type_counts["BreadcrumbList"] != 72:
-        errors.append(f"expected 72 BreadcrumbList nodes, found {type_counts['BreadcrumbList']}")
+    if type_counts["BreadcrumbList"] != 73:
+        errors.append(f"expected 73 BreadcrumbList nodes, found {type_counts['BreadcrumbList']}")
 
     if errors:
         print(f"metadata audit failed ({len(errors)} issue(s)):", file=sys.stderr)

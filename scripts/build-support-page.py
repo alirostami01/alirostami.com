@@ -91,6 +91,33 @@ PROJECTS = [
         "tags": ["هوش مصنوعی", "AIMA", "کتاب مرجع", "ترجمه فارسی", "PDF"],
     },
     {
+        "title": "Survival for Beginners",
+        "subtitle": "ترجمه و خلاصه فارسی کتاب بقا برای مبتدیان اثر کالین تاول",
+        "icon": "/images/projects/survival-for-beginners-persian.png",
+        "url": "https://github.com/alirostami01/Survival-For-Beginners",
+        "docs": "/posts/survival-for-beginners-persian/",
+        "download": "https://github.com/alirostami01/Survival-For-Beginners/raw/main/Survival_For_Beginners_Persian.pdf",
+        "description": (
+            "ترجمه و خلاصهٔ کامل فصل‌های کتاب «بقا برای مبتدیان» اثر کالین تاول؛ "
+            "راهنمای گام‌به‌گام اردو زدن، مسیریابی، مهارت‌های طبیعت‌گردی، چادرزنی، "
+            "تأمین آب و غذا و کمک‌های اولیه همراه با فایل رایگان PDF."
+        ),
+        "tags": ["طبیعت‌گردی", "بقا در طبیعت", "کمپینگ", "ترجمه فارسی", "PDF"],
+    },
+    {
+        "title": "Persian Captcha Kit",
+        "subtitle": "کیت سبک و ایمن کپچای فارسی SVG برای Node.js، Next.js و React",
+        "icon": "/images/projects/persian-captcha-kit.png",
+        "url": "https://github.com/alirostami01/persian-captcha-kit",
+        "docs": "/persian-captcha-kit/",
+        "description": (
+            "کتابخانهٔ متن‌باز و بدون وابستگی باینری برای تولید و اعتبارسنجی کپچای فارسی SVG "
+            "با امضای دوگانهٔ HMAC، مقایسهٔ ایمن زمانی، تبدیل خودکار ارقام فارسی/عربی/انگلیسی "
+            "و پشتیبانی از Redis Cluster در محیط‌های توزیع‌شده."
+        ),
+        "tags": ["TypeScript", "Node.js", "Next.js", "React", "CAPTCHA", "Redis Cluster"],
+    },
+    {
         "title": "Persian Subtitles",
         "subtitle": "افزونه غیررسمی Stremio",
         "icon": "/images/projects/persian-subtitles.png",
@@ -428,6 +455,12 @@ def project_html(p: dict) -> str:
         if p.get("reader")
         else ""
     )
+    download = (
+        f'<a class="project-link" href="{p["download"]}" target="_blank" rel="noopener noreferrer">'
+        '<i class="fas fa-file-pdf fa-fw" aria-hidden="true"></i> دانلود PDF</a>'
+        if p.get("download")
+        else ""
+    )
     return f"""<div class="support-card project-card">
             <img src="{p['icon']}" alt="آیکون پروژه {p['title']}" width="80" height="80" loading="lazy" decoding="async">
             <div class="project-body">
@@ -435,7 +468,7 @@ def project_html(p: dict) -> str:
                 <p class="project-sub">{p['subtitle']}</p>
                 <p>{p['description']}</p>
                 <div class="project-tags">{tags}</div>
-                <div class="project-links"><a class="project-link" href="{p['url']}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github fa-fw" aria-hidden="true"></i> مشاهده در گیت‌هاب</a>{docs}{reader}</div>
+                <div class="project-links"><a class="project-link" href="{p['url']}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github fa-fw" aria-hidden="true"></i> مشاهده در گیت‌هاب</a>{docs}{reader}{download}</div>
             </div>
         </div>"""
 

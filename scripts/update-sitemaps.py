@@ -37,6 +37,7 @@ MAIN_PAGES = [
     ("/aima-4e-persian/", "aima-4e-persian/index.html", "weekly", "0.90"),
     ("/persian-streams/", "persian-streams/index.html", "weekly", "0.90"),
     ("/persian-subtitles/", "persian-subtitles/index.html", "weekly", "0.90"),
+    ("/persian-captcha-kit/", "persian-captcha-kit/index.html", "weekly", "0.90"),
     ("/support/", "support/index.html", "monthly", "0.75"),
     ("/posts/", "posts/index.html", "weekly", "0.80"),
     (

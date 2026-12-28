@@ -59,13 +59,6 @@ MAIN_PAGES = [
         "0.75",
     ),
     (
-        "/posts/fundamentals-of-software-architecture-persian/",
-        "posts/fundamentals-of-software-architecture-persian/index.html",
-        "monthly",
-        "0.75",
-    ),
-    ("/posts/aima-4e-persian/", "posts/aima-4e-persian/index.html", "monthly", "0.75"),
-    (
         "/posts/benefits-of-using-obsidian/",
         "posts/benefits-of-using-obsidian/index.html",
         "yearly",

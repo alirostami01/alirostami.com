@@ -456,8 +456,6 @@ def normalize_headings(path: Path, raw: str) -> str:
             flags=re.IGNORECASE | re.DOTALL,
         )
     if relative in {
-        "posts/aima-4e-persian/index.html",
-        "posts/fundamentals-of-software-architecture-persian/index.html",
     }:
         raw = re.sub(r"<h3(\b[^>]*)>(.*?)</h3\s*>", r"<h2\1>\2</h2>", raw, count=1, flags=re.IGNORECASE | re.DOTALL)
     return raw

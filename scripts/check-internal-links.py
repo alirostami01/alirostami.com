@@ -39,6 +39,7 @@ RELATED_PAGES = {
     "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
     "posts/why-donate-to-open-source-projects/index.html",
+    "posts/survival-for-beginners-persian/index.html",
     "posts/index.html",
     "support/index.html",
 }
@@ -448,7 +449,7 @@ def audit_chapter_navigation(
 def main() -> None:
     parsed_pages = all_html_pages()
     pages = discover_indexable(parsed_pages)
-    require(len(pages) == 72, f"expected 72 canonical indexable pages, found {len(pages)}")
+    require(len(pages) == 73, f"expected 73 canonical indexable pages, found {len(pages)}")
     require(file_for_url(HOME_URL) in pages, "canonical home page is not indexable")
 
     file_to_canonical = {path: canonical for path, canonical in pages.items()}

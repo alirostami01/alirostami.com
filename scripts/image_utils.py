@@ -148,6 +148,18 @@ SOCIAL_CARDS: dict[str, SocialCard] = {
         alt_en="Why donate to free and open-source software projects?",
         presentation="portrait",
     ),
+    "survival-for-beginners-persian": SocialCard(
+        key="survival-for-beginners-persian",
+        filename="survival-for-beginners-persian.jpg",
+        title=("SURVIVAL FOR", "BEGINNERS"),
+        subtitle="CAMPING  ·  NAVIGATION  ·  FIRST AID",
+        badge="PERSIAN BOOK  ·  PDF",
+        source_images=("images/posts/survival-for-beginners-persian.jpg",),
+        colors=("#102a1d", "#1f4d36", "#e65100"),
+        alt_fa="کتاب بقا برای مبتدیان؛ راهنمای گام‌به‌گام اردو زدن و مهارت‌های طبیعت‌گردی",
+        alt_en="Survival for Beginners Persian Edition — Camping and Outdoor Skills Guide",
+        presentation="portrait",
+    ),
     "benefits-of-using-obsidian": SocialCard(
         key="benefits-of-using-obsidian",
         filename="benefits-of-using-obsidian.jpg",
@@ -192,6 +204,8 @@ def social_card_for_page(relative: str | Path) -> SocialCard:
         return SOCIAL_CARDS["jensen-huang"]
     if "why-donate-to-open-source" in lowered:
         return SOCIAL_CARDS["why-donate-to-open-source-projects"]
+    if "survival-for-beginners" in lowered:
+        return SOCIAL_CARDS["survival-for-beginners-persian"]
     if "benefits-of-using-obsidian" in lowered:
         return SOCIAL_CARDS["benefits-of-using-obsidian"]
     if "a-recap-of-last-year" in lowered:

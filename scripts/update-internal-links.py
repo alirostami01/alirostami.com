@@ -63,6 +63,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         (
             ("مقالات و یادداشت‌های فنی علی رستمی", "/posts/"),
             ("مقالهٔ چرا باید از پروژه‌های متن‌باز حمایت مالی کنیم؟", "/posts/why-donate-to-open-source-projects/"),
+            ("خلاصه و دانلود کتاب بقا برای مبتدیان", "/posts/survival-for-beginners-persian/"),
             ("مقالهٔ جنسن هوانگ و انویدیا: از هوش مصنوعی تا بحران مدیریتی", "/posts/jensen-huang-nvidia/"),
             ("مطالعهٔ آنلاین ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e/"),
             ("پروژهٔ ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
@@ -134,6 +135,15 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("مقاله‌های دیگر و یادداشت‌های سایت", "/posts/"),
             ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
             ("صفحهٔ اصلی سایت", "/"),
+        ),
+    ),
+    "posts/survival-for-beginners-persian/index.html": (
+        "مطالعهٔ بیشتر و سایر کتاب‌های فارسی",
+        (
+            ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
+            ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/posts/fundamentals-of-software-architecture-persian/"),
+            ("حمایت از ترجمه و پروژه‌های متن‌باز", "/support/"),
+            ("مقاله‌های دیگر و یادداشت‌های سایت", "/posts/"),
         ),
     ),
     "aima-4e-persian/index.html": (

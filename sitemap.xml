@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.alirostami.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://www.alirostami.com/fundamentals-of-software-architecture-persian/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -26,67 +26,73 @@
   </url>
   <url>
     <loc>https://www.alirostami.com/aima-4e-persian/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/persian-streams/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/persian-subtitles/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/support/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://www.alirostami.com/posts/survival-for-beginners-persian/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.alirostami.com/posts/why-donate-to-open-source-projects/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/jensen-huang-nvidia/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/fundamentals-of-software-architecture-persian/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/aima-4e-persian/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/benefits-of-using-obsidian/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://www.alirostami.com/posts/a-recap-of-last-year/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>

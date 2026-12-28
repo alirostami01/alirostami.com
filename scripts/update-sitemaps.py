@@ -40,6 +40,12 @@ MAIN_PAGES = [
     ("/support/", "support/index.html", "monthly", "0.75"),
     ("/posts/", "posts/index.html", "weekly", "0.80"),
     (
+        "/posts/survival-for-beginners-persian/",
+        "posts/survival-for-beginners-persian/index.html",
+        "monthly",
+        "0.85",
+    ),
+    (
         "/posts/why-donate-to-open-source-projects/",
         "posts/why-donate-to-open-source-projects/index.html",
         "monthly",

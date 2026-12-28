@@ -31,6 +31,12 @@ MENU_ITEMS = (
         '<i class="fas fa-brain fa-fw" aria-hidden="true"></i> ',
     ),
     MenuItem(
+        "/posts/survival-for-beginners-persian/",
+        "کتاب بقا برای مبتدیان",
+        "خلاصه و دانلود کتاب بقا برای مبتدیان",
+        '<i class="fas fa-compass fa-fw" aria-hidden="true"></i> ',
+    ),
+    MenuItem(
         "/persian-streams/",
         "افزونه استرمیو Persian Streams",
         "افزونه فیلم و سریال ایرانی Persian Streams برای استرمیو",
@@ -64,6 +70,8 @@ def is_reader_page(relative: str | Path) -> bool:
 
 def active_menu_href(relative: str | Path) -> str:
     value = Path(relative).as_posix().lstrip("./")
+    if value == "posts/survival-for-beginners-persian/index.html":
+        return "/posts/survival-for-beginners-persian/"
     if value.startswith("posts/"):
         return "/posts/"
     for href in ("/persian-streams/", "/persian-subtitles/", "/support/"):

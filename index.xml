@@ -6,12 +6,20 @@
         <generator>Hugo -- gohugo.io</generator><language>fa-IR</language><copyright>Everything is mine</copyright><lastBuildDate>Mon, 28 Dec 2026 14:55:00 &#43;0330</lastBuildDate>
             <atom:link href="https://www.alirostami.com/index.xml" rel="self" type="application/rss+xml" />
         <item>
-    <title>کتاب بقا برای مبتدیان | خلاصه و دانلود نسخه فارسی PDF</title>
-    <link>https://www.alirostami.com/posts/survival-for-beginners-persian/</link>
+    <title>بقا برای مبتدیان؛ کتاب و دانلود راهنمای گام‌به‌گام اردو زدن و طبیعت‌گردی</title>
+    <link>https://www.alirostami.com/survival-for-beginners-persian/</link>
     <pubDate>Mon, 28 Dec 2026 14:55:00 &#43;0330</pubDate>
     <author>Ali Rostami</author>
-    <guid>https://www.alirostami.com/posts/survival-for-beginners-persian/</guid>
+    <guid>https://www.alirostami.com/survival-for-beginners-persian/</guid>
     <description><![CDATA[خلاصه کامل فصل‌های کتاب بقا برای مبتدیان اثر کالین تاول (ترجمه فارسی علی رستمی) شامل مسیریابی، طبیعت‌گردی، مهارت‌های اردوگاهی و کمک‌های اولیه به همراه لینک دانلود رایگان PDF از گیتهاب.]]></description>
+</item>
+<item>
+    <title>Persian Captcha Kit — کیت کپچای فارسی SVG برای Node.js، Next.js و React</title>
+    <link>https://www.alirostami.com/persian-captcha-kit/</link>
+    <pubDate>Sun, 20 Dec 2026 12:00:00 &#43;0330</pubDate>
+    <author>Ali Rostami</author>
+    <guid>https://www.alirostami.com/persian-captcha-kit/</guid>
+    <description><![CDATA[Persian Captcha Kit کتابخانه‌ای متن‌باز و بدون وابستگی باینری برای تولید کپچای فارسی SVG در Node.js، Next.js و React با پشتیبانی از Redis Cluster است.]]></description>
 </item>
 <item>
     <title>چرا باید از نرم‌افزارهای رایگان و پروژه‌های متن‌باز حمایت مالی کنیم؟</title>

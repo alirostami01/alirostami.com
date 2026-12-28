@@ -40,7 +40,7 @@ RELATED_PAGES = {
     "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
     "posts/why-donate-to-open-source-projects/index.html",
-    "posts/survival-for-beginners-persian/index.html",
+    "survival-for-beginners-persian/index.html",
     "posts/index.html",
     "support/index.html",
 }

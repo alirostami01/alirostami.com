@@ -49,6 +49,7 @@ LEGACY_PAGE_ALIASES: dict[str, str] = {
     "posts/persian-streams/index.html": "/persian-streams/",
     "Persian-Subtitles/index.html": "/persian-subtitles/",
     "posts/persian-subtitles/index.html": "/persian-subtitles/",
+    "posts/survival-for-beginners-persian/index.html": "/survival-for-beginners-persian/",
 }
 
 # These old XML endpoints no longer have static fallback documents. They still
@@ -64,6 +65,7 @@ EDGE_ONLY_ALIASES: dict[str, str] = {
     "/aima-4e-persian/index.html": "/aima-4e-persian/",
     "/persian-streams/index.html": "/persian-streams/",
     "/persian-subtitles/index.html": "/persian-subtitles/",
+    "/survival-for-beginners-persian/index.html": "/survival-for-beginners-persian/",
     "/posts/index.html": "/posts/",
     "/posts/fundamentals-of-software-architecture-persian/index.html": "/posts/fundamentals-of-software-architecture-persian/",
     "/posts/aima-4e-persian/index.html": "/posts/aima-4e-persian/",

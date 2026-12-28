@@ -129,7 +129,7 @@ DESCRIPTIONS = {
         "چرا دونیت به پروژه‌های متن‌باز اهمیت دارد؟ با هزینه‌های پنهان نرم‌افزارهای رایگان، "
         "نقش حمایت مالی کاربران و راه‌های کمک به توسعه‌دهندگان مستقل آشنا شوید."
     ),
-    "posts/survival-for-beginners-persian/index.html": (
+    "survival-for-beginners-persian/index.html": (
         "خلاصه کامل فصل‌های کتاب بقا برای مبتدیان اثر کالین تاول (ترجمه فارسی علی رستمی) "
         "شامل مسیریابی، طبیعت‌گردی، مهارت‌های اردوگاهی و کمک‌های اولیه به همراه لینک دانلود رایگان PDF از گیتهاب."
     ),
@@ -142,7 +142,7 @@ SOCIAL_TITLES = {
     "posts/benefits-of-using-obsidian/index.html": "Benefits of Using Obsidian | Ali Rostami",
     "posts/jensen-huang-nvidia/index.html": "جنسن هوانگ و انویدیا | روایت یک تحول و بحران مدیریتی",
     "posts/why-donate-to-open-source-projects/index.html": "چرا باید از نرم‌افزارهای رایگان و پروژه‌های متن‌باز حمایت مالی کنیم؟",
-    "posts/survival-for-beginners-persian/index.html": "کتاب بقا برای مبتدیان | خلاصه و دانلود نسخه فارسی PDF",
+    "survival-for-beginners-persian/index.html": "کتاب بقا برای مبتدیان | دانلود نسخه فارسی PDF",
     "support/index.html": "حمایت از پروژه‌های متن‌باز علی رستمی",
 }
 
@@ -154,7 +154,7 @@ ARTICLE_PAGES = {
     "posts/fundamentals-of-software-architecture-persian/index.html",
     "posts/jensen-huang-nvidia/index.html",
     "posts/why-donate-to-open-source-projects/index.html",
-    "posts/survival-for-beginners-persian/index.html",
+    "survival-for-beginners-persian/index.html",
 }
 BOOKS = {
     "aima-4e": {

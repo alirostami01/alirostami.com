@@ -41,8 +41,8 @@ MAIN_PAGES = [
     ("/support/", "support/index.html", "monthly", "0.75"),
     ("/posts/", "posts/index.html", "weekly", "0.80"),
     (
-        "/posts/survival-for-beginners-persian/",
-        "posts/survival-for-beginners-persian/index.html",
+        "/survival-for-beginners-persian/",
+        "survival-for-beginners-persian/index.html",
         "monthly",
         "0.85",
     ),

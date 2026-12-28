@@ -92,13 +92,13 @@ PROJECTS = [
     },
     {
         "title": "Survival for Beginners",
-        "subtitle": "ترجمه و خلاصه فارسی کتاب بقا برای مبتدیان اثر کالین تاول",
+        "subtitle": "ترجمه فارسی کتاب بقا برای مبتدیان اثر کالین تاول",
         "icon": "/images/projects/survival-for-beginners-persian.png",
         "url": "https://github.com/alirostami01/Survival-For-Beginners",
-        "docs": "/posts/survival-for-beginners-persian/",
+        "docs": "/survival-for-beginners-persian/",
         "download": "https://github.com/alirostami01/Survival-For-Beginners/raw/main/Survival_For_Beginners_Persian.pdf",
         "description": (
-            "ترجمه و خلاصهٔ کامل فصل‌های کتاب «بقا برای مبتدیان» اثر کالین تاول؛ "
+            "ترجمهٔ فارسی کتاب «بقا برای مبتدیان» اثر کالین تاول؛ "
             "راهنمای گام‌به‌گام اردو زدن، مسیریابی، مهارت‌های طبیعت‌گردی، چادرزنی، "
             "تأمین آب و غذا و کمک‌های اولیه همراه با فایل رایگان PDF."
         ),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates /posts/survival-for-beginners-persian/index.html from content/survival-for-beginners-persian.md."""
+"""Generates /survival-for-beginners-persian/index.html from content/survival-for-beginners-persian.md."""
 
 import html
 import json
@@ -13,12 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import theme  # noqa: E402
 
 MD_PATH = ROOT / "content" / "survival-for-beginners-persian.md"
-OUT_PATH = ROOT / "posts" / "survival-for-beginners-persian" / "index.html"
+OUT_PATH = ROOT / "survival-for-beginners-persian" / "index.html"
 
-SEO_TITLE = "کتاب بقا برای مبتدیان | خلاصه و دانلود نسخه فارسی PDF"
-H1_TITLE = "بقا برای مبتدیان؛ خلاصه کتاب و دانلود راهنمای گام‌به‌گام اردو زدن و طبیعت‌گردی"
+SEO_TITLE = "کتاب بقا برای مبتدیان | دانلود نسخه فارسی PDF"
+H1_TITLE = "بقا برای مبتدیان؛ کتاب و دانلود راهنمای گام‌به‌گام اردو زدن و طبیعت‌گردی"
 META_DESC = "خلاصه کامل فصل‌های کتاب بقا برای مبتدیان اثر کالین تاول (ترجمه فارسی علی رستمی) شامل مسیریابی، طبیعت‌گردی، مهارت‌های اردوگاهی و کمک‌های اولیه به همراه لینک دانلود رایگان PDF از گیتهاب."
-CANONICAL = "https://www.alirostami.com/posts/survival-for-beginners-persian/"
+CANONICAL = "https://www.alirostami.com/survival-for-beginners-persian/"
 COVER_IMAGE = "https://www.alirostami.com/images/social/survival-for-beginners-persian.jpg"
 COVER_IMAGE_REL = "/images/posts/survival-for-beginners-persian.jpg"
 CATEGORY = "کتاب و طبیعت‌گردی"
@@ -122,7 +122,7 @@ def main() -> None:
         f'<span class="post-tag-pill">{html.escape(k)}</span>' for k in KEYWORDS
     )
 
-    header_html = theme.header(active="/posts/survival-for-beginners-persian/")
+    header_html = theme.header(active="/survival-for-beginners-persian/")
     full_html = f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
     <head>

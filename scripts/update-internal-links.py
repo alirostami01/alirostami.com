@@ -63,7 +63,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         (
             ("مقالات و یادداشت‌های فنی علی رستمی", "/posts/"),
             ("مقالهٔ چرا باید از پروژه‌های متن‌باز حمایت مالی کنیم؟", "/posts/why-donate-to-open-source-projects/"),
-            ("خلاصه و دانلود کتاب بقا برای مبتدیان", "/posts/survival-for-beginners-persian/"),
+            ("کتاب و دانلود راهنمای بقا برای مبتدیان", "/survival-for-beginners-persian/"),
             ("مقالهٔ جنسن هوانگ و انویدیا: از هوش مصنوعی تا بحران مدیریتی", "/posts/jensen-huang-nvidia/"),
             ("مطالعهٔ آنلاین ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e/"),
             ("پروژهٔ ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
@@ -138,7 +138,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("صفحهٔ اصلی سایت", "/"),
         ),
     ),
-    "posts/survival-for-beginners-persian/index.html": (
+    "survival-for-beginners-persian/index.html": (
         "مطالعهٔ بیشتر و سایر کتاب‌های فارسی",
         (
             ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/posts/aima-4e-persian/"),
@@ -195,7 +195,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         (
             ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
-            ("خلاصه و دانلود کتاب بقا برای مبتدیان", "/posts/survival-for-beginners-persian/"),
+            ("کتاب و دانلود راهنمای بقا برای مبتدیان", "/survival-for-beginners-persian/"),
             ("کتابخانهٔ کپچای فارسی Persian Captcha Kit", "/persian-captcha-kit/"),
             ("افزونهٔ Persian Streams برای Stremio", "/persian-streams/"),
             ("افزونهٔ Persian Subtitles برای Stremio", "/persian-subtitles/"),
@@ -210,7 +210,7 @@ TARGET_LABELS = {
     "/persian-captcha-kit/": "کتابخانهٔ Persian Captcha Kit",
     "/persian-streams/": "افزونهٔ Persian Streams",
     "/persian-subtitles/": "افزونهٔ Persian Subtitles",
-    "/posts/survival-for-beginners-persian/": "کتاب بقا برای مبتدیان",
+    "/survival-for-beginners-persian/": "کتاب بقا برای مبتدیان",
     "/software-architecture/": "کتاب مبانی معماری نرم‌افزار",
     "/support/": "صفحهٔ حمایت فارسی",
 }

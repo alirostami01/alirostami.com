@@ -55,6 +55,7 @@ PRIORITY_IMAGE_PAGES = {
     "posts/jensen-huang-nvidia/index.html",
     "persian-streams/index.html",
     "persian-subtitles/index.html",
+    "persian-captcha-kit/index.html",
 }
 SCHEMA_IMAGE_TYPES = (
     "ProfilePage",

@@ -71,6 +71,7 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("پروژهٔ ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("افزونهٔ Persian Streams برای Stremio", "/persian-streams/"),
             ("افزونهٔ Persian Subtitles برای Stremio", "/persian-subtitles/"),
+            ("کتابخانهٔ کپچای فارسی Persian Captcha Kit", "/persian-captcha-kit/"),
             ("حمایت از پروژه‌های متن‌باز", "/support/"),
         ),
     ),
@@ -180,11 +181,22 @@ RELATED_CONTENT: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("حمایت از توسعهٔ افزونه‌های متن‌باز", "/support/"),
         ),
     ),
+    "persian-captcha-kit/index.html": (
+        "پروژه‌ها و مسیرهای مرتبط",
+        (
+            ("افزونهٔ پخش فیلم و سریال ایرانی برای Stremio", "/persian-streams/"),
+            ("افزونهٔ زیرنویس فارسی برای Stremio", "/persian-subtitles/"),
+            ("مقاله‌ها و یادداشت‌های فنی", "/posts/"),
+            ("حمایت از پروژه‌های متن‌باز", "/support/"),
+        ),
+    ),
     "support/index.html": (
         "پروژه‌هایی که می‌توانید حمایت کنید",
         (
             ("ترجمهٔ فارسی مبانی معماری نرم‌افزار", "/fundamentals-of-software-architecture-persian/"),
             ("ترجمهٔ فارسی کتاب هوش مصنوعی AIMA", "/aima-4e-persian/"),
+            ("خلاصه و دانلود کتاب بقا برای مبتدیان", "/posts/survival-for-beginners-persian/"),
+            ("کتابخانهٔ کپچای فارسی Persian Captcha Kit", "/persian-captcha-kit/"),
             ("افزونهٔ Persian Streams برای Stremio", "/persian-streams/"),
             ("افزونهٔ Persian Subtitles برای Stremio", "/persian-subtitles/"),
         ),
@@ -195,8 +207,10 @@ TARGET_LABELS = {
     "/aima-4e/": "کتاب هوش مصنوعی AIMA",
     "/aima-4e-persian/": "پروژهٔ ترجمهٔ فارسی AIMA",
     "/fundamentals-of-software-architecture-persian/": "پروژهٔ ترجمهٔ مبانی معماری نرم‌افزار",
+    "/persian-captcha-kit/": "کتابخانهٔ Persian Captcha Kit",
     "/persian-streams/": "افزونهٔ Persian Streams",
     "/persian-subtitles/": "افزونهٔ Persian Subtitles",
+    "/posts/survival-for-beginners-persian/": "کتاب بقا برای مبتدیان",
     "/software-architecture/": "کتاب مبانی معماری نرم‌افزار",
     "/support/": "صفحهٔ حمایت فارسی",
 }

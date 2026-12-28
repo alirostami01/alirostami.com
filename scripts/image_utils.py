@@ -95,6 +95,17 @@ SOCIAL_CARDS: dict[str, SocialCard] = {
         alt_fa="Persian Subtitles؛ افزونه هوشمند زیرنویس فارسی برای استرمیو",
         alt_en="Persian Subtitles — smart Farsi subtitles for Stremio",
     ),
+    "persian-captcha-kit": SocialCard(
+        key="persian-captcha-kit",
+        filename="persian-captcha-kit.jpg",
+        title=("PERSIAN", "CAPTCHA KIT"),
+        subtitle="TYPESCRIPT  ·  SVG CAPTCHA  ·  REDIS CLUSTER",
+        badge="OPEN SOURCE",
+        source_images=("images/projects/persian-captcha-kit.png",),
+        colors=("#061629", "#0e3a42", "#10b981"),
+        alt_fa="Persian Captcha Kit؛ کیت کپچای فارسی SVG برای Node.js، Next.js و React",
+        alt_en="Persian Captcha Kit — lightweight Persian SVG CAPTCHA toolkit for Node.js, Next.js, and React",
+    ),
     "support": SocialCard(
         key="support",
         filename="support-open-source.jpg",
@@ -220,6 +231,8 @@ def social_card_for_page(relative: str | Path) -> SocialCard:
         return SOCIAL_CARDS["persian-streams"]
     if "persian-subtitles" in lowered:
         return SOCIAL_CARDS["persian-subtitles"]
+    if "persian-captcha-kit" in lowered:
+        return SOCIAL_CARDS["persian-captcha-kit"]
     return SOCIAL_CARDS["blog"]
 
 
